@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
 using System;
 using System.Net.Http;
@@ -12,7 +12,7 @@ namespace TokenAuthWebApiCore.Server.IntegrationTest.Setup
 
         public TestFixture()
         {
-            var webHostBuilder = new WebHostBuilder().UseStartup<TStartup>();
+            var webHostBuilder = new WebHostBuilder().UseContentRoot(AppContext.BaseDirectory).UseStartup<TStartup>();
             _testServer = new TestServer(webHostBuilder);
 
             HttpClient = _testServer.CreateClient();

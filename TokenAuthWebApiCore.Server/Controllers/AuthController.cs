@@ -82,7 +82,7 @@ namespace TokenAuthWebApiCore.Server.Controllers
                 {
                     return Unauthorized();
                 }
-                if (_passwordHasher.VerifyHashedPassword(user, user.PasswordHash, model.Password) == PasswordVerificationResult.Success)
+                if (await _userManager.CheckPasswordAsync(user, model.Password))
                 {
                     var userClaims = await _userManager.GetClaimsAsync(user);
 

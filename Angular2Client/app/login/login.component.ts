@@ -4,7 +4,8 @@ import { Router } from '@angular/router';
 import { UserService } from '../user/user.service';
 
 @Component({
-    templateUrl: './app/login/login.component.html'
+    standalone: false,
+    templateUrl: './login.component.html'
 })
 export class LoginComponent {
     errorMessage: string;
@@ -26,10 +27,7 @@ export class LoginComponent {
                     }
                 },
                 error => {
-                    var results = error['_body'];
-                    this.errorMessage = error.statusText + ' ' +
-
-                        error.text();
+                    this.errorMessage = error.status === 401 ? 'Invalid credentials.' : 'Request could not be completed.';
                 });
         } else {
             this.errorMessage = 'Please enter a user name and password.';

@@ -12,7 +12,7 @@ import { AuthGuard } from './common/auth.guard';
                 path: 'products',
                 canActivate: [AuthGuard],
                 data: { preload: true },
-                loadChildren: 'app/products/product.module#ProductModule'
+                loadChildren: () => import('./products/product.module').then(m => m.ProductModule)
             },
             { path: '', redirectTo: 'home', pathMatch: 'full' },
             { path: '**', component: PageNotFoundComponent }

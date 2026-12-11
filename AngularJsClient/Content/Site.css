@@ -1,2 +1,8 @@
-﻿body {
-}
+body { color: #19242f; background: #fff; font: 1rem/1.5 system-ui, sans-serif; margin: 1rem; }
+main { max-width: 65rem; margin: auto; }
+#credentials:not([hidden]) { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+form { border: 1px solid #bbb; padding: 1rem; }
+label { display: block; margin: .5rem 0; }
+input, button { font: inherit; }
+table { border-collapse: collapse; margin-top: 1rem; }
+th, td { text-align: left; border-bottom: 1px solid #ccc; padding: .4rem; }

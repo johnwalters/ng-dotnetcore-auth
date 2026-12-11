@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Http, Response, Headers, RequestOptions } from '@angular/http';
 
 import { UserService } from '../user/user.service';
 
 @Component({
-    templateUrl: './app/signup/signup.component.html'
+    standalone: false,
+    templateUrl: './signup.component.html'
 })
 export class SignupComponent {
     errorMessage: string;
@@ -30,10 +30,7 @@ export class SignupComponent {
                     }
                 },
                 error => {
-                    var results = error['_body'];
-                    this.errorMessage = error.statusText + ' ' +
-
-                        error.text();
+                    this.errorMessage = error.status === 401 ? 'Invalid credentials.' : 'Request could not be completed.';
                 }
                 );
         } else {

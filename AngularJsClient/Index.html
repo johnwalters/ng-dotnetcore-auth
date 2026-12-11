@@ -1,73 +1,30 @@
-﻿<!DOCTYPE html>
-<html>
-<head lang="en">
-    <meta charset="UTF-8">
-    <link href="Content/bootstrap.css" rel="stylesheet" />
-    <link href="Content/Site.css" rel="stylesheet" />
-</head>
-
-<body ng-app="appmodule"
-      ng-controller="userCtrl as vm">
-    <div>
-        <nav class="navbar navbar-default ">
-            <div class="container">
-                <div class="navbar-header">
-                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                        <span class="icon-bar"></span>
-                    </button>
-                    <a class="navbar-brand" href="https://logcorner.com">LogCorner.com</a>
-                </div>
-                <div class="navbar-collapse collapse">
-                    <ul class="nav navbar-nav navbar-right">
-                        <li ng-if="vm.isLoggedIn()">
-                            <a>Welcome {{ vm.userName }}</a>
-                        </li>
-                        <li ng-if="vm.isLoggedIn()">
-                            <span>
-                                <button type="submit"
-                                        class="btn btn-default"
-                                        ng-click="vm.logout()">
-                                    Log Out
-                                </button>
-                            </span>
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                </div>
-            </div>
-        </nav>
-
-        <div class="container">
-            <div class="row">
-                <div class="jumbotron">
-                    <h1>AngularJS Token Authentication </h1>
-                    <p>
-                        AngularJS Token based Authentication using Asp.net Core Web API and JSON Web Token
-                    </p>
-                </div>
-            </div>
-            <div class="row">
-                <div ng-if="vm.isLoggedIn() == true"
-                     ng-include="'app/product/productListView.html'">
-                </div>
-                <div ng-if="vm.isLoggedIn() == false"
-                     ng-include="'app/user/userLoginView.html'">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="Scripts/angular.js"></script>
-    <script src="Scripts/angular-resource.js"></script>
-    <script src="app/app.js"></script>
-    <script src="app/Common/commonServices.js"></script>
-    <script src="app/user/userCtrl.js"></script>
-    <script src="app/product/productListCtrl.js"></script>
-    <script src="app/service/loginService.js"></script>
-    <script src="app/service/productService.js"></script>
-    <script src="app/Model/userProfile.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token authentication demo</title><link rel="stylesheet" href="Content/Site.css">
+<script src="client.js" defer></script></head>
+<body><main>
+<h1>Token authentication demo</h1>
+<p>Register, sign in, and view the protected product list.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="credentials">
+<form id="register">
+<h2>Register a new user</h2>
+<label>Email <input type="email" name="email" autocomplete="email" required></label>
+<label>Password <input type="password" name="password" autocomplete="new-password" required></label>
+<label>Confirm password <input type="password" name="confirmPassword" autocomplete="new-password" required></label>
+<button>Register</button>
+</form>
+<form id="login">
+<h2>Sign in</h2>
+<label>Email <input type="email" name="email" autocomplete="username" required></label>
+<label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+<button>Sign in</button>
+</form>
+</section>
+<section id="catalog" hidden>
+<h2>Protected product list</h2>
+<button type="button" id="logout">Sign out</button>
+<table><thead><tr><th>Id</th><th>Name</th><th>Price</th><th>Description</th></tr></thead><tbody id="products"></tbody></table>
+</section>
+</main></body></html>

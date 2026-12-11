@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { Headers } from '@angular/http';
 
 import {
     IProfile
@@ -39,6 +38,7 @@ export class UserProfile {
             }
             this.userProfile.currentUser.id = sessionStorage.getItem('nameid');
             this.userProfile.currentUser.userName = sessionStorage.getItem('userName');
+            this.userProfile.currentUser.email = sessionStorage.getItem('email');
         }
 
         return this.userProfile;
@@ -47,6 +47,7 @@ export class UserProfile {
     resetProfile(): IProfile {
         sessionStorage.removeItem('access_token');
         sessionStorage.removeItem('expires_in');
+        for (const key of ['nameid', 'userName', 'email']) sessionStorage.removeItem(key);
         this.userProfile = {
             token: "",
             expiration: "",

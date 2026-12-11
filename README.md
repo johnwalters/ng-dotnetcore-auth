@@ -16,3 +16,24 @@ Securing our web application consists of two scenarios  :  Authentication and Au
 We have build our back end service using ASP.NET WEB API Core, web api provides an internal authorization server using OWIN MIDDLEWARE
 
 The authorization server and the authentication filter are both called into an OWIN middleware component that handles  OAuth2
+
+## Running the updated demo
+
+- API: install the .NET 10 SDK and configure the SQL Server connection string
+  (`ConnectionStrings__SecurityConnection`) and a **new private** JWT signing
+  key (`JwtSecurityToken__Key`, at least 32 bytes) through environment
+  variables or user secrets. Never reuse the historical sample key. The
+  server refuses to start without a sufficiently long key. The local Angular
+  client expects the API at `http://localhost:58834`; use TLS for any real
+  deployment.
+- Angular client: with a supported Node release, run `npm ci` followed by
+  `npm start` inside `Angular2Client` (port 3276). `npm run build` produces
+  the production frontend. The old Visual Studio client project file is
+  retained for reference; the supported frontend build is the Angular CLI.
+- The second browser demo is still at `AngularJsClient/Index.html`; serve
+  that directory on localhost port 51610. It now uses native browser APIs
+  instead of the unsupported AngularJS and vendored jQuery/Bootstrap.
+- `dotnet test TokenAuthWebApiCore.Server.IntegrationTest` runs registration,
+  token and authorization tests using isolated in-memory SQLite. Production
+  uses SQL Server; review the generated SQL migration and back up any
+  existing database before upgrading a deployment.

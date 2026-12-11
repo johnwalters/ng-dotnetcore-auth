@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HttpModule } from '@angular/http';
+import { provideHttpClient } from '@angular/common/http';
+import { provideZoneChangeDetection } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -13,7 +14,6 @@ import { CommonService } from './shared/common.service';
 @NgModule({
     imports: [
         BrowserModule,
-        HttpModule,
         ReactiveFormsModule,
         UserModule,
         AppRoutingModule
@@ -24,7 +24,7 @@ import { CommonService } from './shared/common.service';
         PageNotFoundComponent
     ],
     providers: [
-        CommonService
+        CommonService, provideHttpClient(), provideZoneChangeDetection()
     ],
     bootstrap: [AppComponent]
 })
